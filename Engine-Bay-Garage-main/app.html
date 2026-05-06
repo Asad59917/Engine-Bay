@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoMate App - Engine Bay</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Enginbay.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+    /* ===== App page styles (scoped) ===== */
+    :root {
+        --am-primary: #4175FC;
+        --am-primary-dark: #2E5FE8;
+        --am-primary-light: #E8EFFF;
+        --am-gold: #FFD700;
+        --am-gold-bg: #FFF8DC;
+        --am-bg: #F5F7FB;
+        --am-card: #FFFFFF;
+        --am-text: #0F172A;
+        --am-text-soft: #64748B;
+        --am-border: #E2E8F0;
+    }
+    .am-page { background: var(--am-bg); color: var(--am-text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+
+    /* Hero */
+    .am-hero {
+        padding: 120px 24px 60px;
+        max-width: 1200px; margin: 0 auto;
+        display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center;
+    }
+    .am-hero-text h1 { font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+    .am-hero-text h1 .accent { color: var(--am-primary); display: block; }
+    .am-hero-text p { font-size: 18px; color: var(--am-text-soft); margin-bottom: 32px; max-width: 480px; }
+    .am-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-store {
+        display: inline-flex; align-items: center; gap: 10px;
+        background: #000; color: #fff;
+        padding: 14px 24px; border-radius: 14px;
+        text-decoration: none; font-size: 13px;
+        transition: transform .2s;
+    }
+    .btn-store:hover { transform: translateY(-2px); color: #fff; }
+    .btn-store .small { font-size: 10px; opacity: .8; display: block; }
+    .btn-store .big { font-size: 16px; font-weight: 600; }
+    .am-stats { display: flex; gap: 32px; margin-top: 48px; }
+    .am-stats .num { font-size: 28px; font-weight: 800; color: var(--am-primary); }
+    .am-stats .lbl { font-size: 12px; color: var(--am-text-soft); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* iPhone */
+    .phone {
+        width: 320px; height: 650px;
+        background: #1a1a1a; border-radius: 50px; padding: 14px;
+        box-shadow: 0 30px 80px rgba(15,23,42,.25), 0 0 0 2px #2a2a2a;
+        position: relative; margin: 0 auto;
+    }
+    .phone::before {
+        content: ''; position: absolute;
+        top: 22px; left: 50%; transform: translateX(-50%);
+        width: 110px; height: 28px;
+        background: #1a1a1a; border-radius: 20px; z-index: 2;
+    }
+    .phone-screen { width: 100%; height: 100%; background: #fff; border-radius: 36px; overflow: hidden; position: relative; }
+
+    /* Home screen */
+    .app-home { width: 100%; height: 100%; display: flex; flex-direction: column; }
+    .app-header-blue {
+        background: var(--am-primary); color: #fff;
+        padding: 50px 18px 60px; text-align: center;
+    }
+    .app-header-blue .small { font-size: 11px; opacity: .85; }
+    .app-header-blue .title { font-size: 17px; font-weight: 700; margin-top: 2px; }
+    .app-search { background: rgba(255,255,255,.18); border-radius: 20px; padding: 9px 14px; margin-top: 14px; font-size: 12px; color: rgba(255,255,255,.8); text-align: left; }
+    .app-pills { display: flex; gap: 8px; margin: -28px 14px 0; position: relative; z-index: 1; }
+    .app-pill { flex: 1; background: #fff; border-radius: 14px; padding: 10px 12px; box-shadow: 0 4px 12px rgba(0,0,0,.08); font-size: 11px; font-weight: 600; }
+    .app-pill .icon { color: var(--am-primary); margin-right: 6px; }
+    .app-section { padding: 18px 14px 0; flex: 1; }
+    .app-section .label { display: inline-block; border: 1px solid var(--am-border); border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600; margin-bottom: 12px; }
+    .app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .app-tile { background: #fff; border: 1px solid var(--am-border); border-radius: 12px; padding: 10px 6px; text-align: center; font-size: 9px; font-weight: 600; color: var(--am-text); }
+    .app-tile .ti { font-size: 18px; color: var(--am-primary); display: block; margin-bottom: 4px; }
+    .app-tabs { display: flex; justify-content: space-around; border-top: 1px solid var(--am-border); padding: 10px 0; background: #fff; }
+    .app-tab { font-size: 18px; color: #ccc; }
+    .app-tab.active { color: var(--am-primary); }
+
+    /* Features */
+    .am-features { padding: 100px 24px; max-width: 1200px; margin: 0 auto; }
+    .am-features-head { text-align: center; margin-bottom: 80px; }
+    .am-features-head .eyebrow { color: var(--am-primary); font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+    .am-features-head h2 { font-size: 44px; font-weight: 800; margin-top: 12px; }
+
+    .am-feature { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 120px; }
+    .am-feature.reverse .feature-text { order: 2; }
+    .am-feature.reverse .feature-phone { order: 1; }
+
+    .feature-text .num { color: var(--am-primary); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 12px; }
+    .feature-text h3 { font-size: 38px; font-weight: 800; margin: 12px 0 18px; line-height: 1.15; }
+    .feature-text h3 .accent { color: var(--am-primary); display: block; }
+    .feature-text > p { font-size: 16px; color: var(--am-text-soft); margin-bottom: 24px; }
+    .feature-list { list-style: none; padding: 0; }
+    .feature-list li { padding: 14px 16px; background: var(--am-card); border: 1px solid var(--am-border); border-radius: 12px; margin-bottom: 10px; display: flex; gap: 12px; }
+    .feature-list li .check { width: 28px; height: 28px; border-radius: 50%; background: var(--am-primary-light); color: var(--am-primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; }
+    .feature-list li .t { font-weight: 700; font-size: 15px; }
+    .feature-list li .d { font-size: 13px; color: var(--am-text-soft); margin-top: 2px; }
+
+    /* Scanner phone */
+    .scanner-screen { width: 100%; height: 100%; background: #0F172A; color: #fff; padding: 50px 18px 80px; text-align: center; display: flex; flex-direction: column; }
+    .scanner-screen .top { font-size: 12px; opacity: .7; }
+    .scanner-screen .title { font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .scanner-frame { flex: 1; margin-top: 24px; border: 2px solid var(--am-primary); border-radius: 20px; background: rgba(65,117,252,.08); display: flex; align-items: center; justify-content: center; font-size: 60px; }
+    .scanner-result { background: var(--am-gold-bg); border-radius: 14px; padding: 12px; margin-top: 16px; color: #92400e; text-align: left; }
+    .scanner-result .h { font-weight: 800; font-size: 14px; }
+    .scanner-result .m { font-size: 11px; }
+
+    /* Booking phone */
+    .booking-screen { width: 100%; height: 100%; padding: 50px 18px 70px; overflow: hidden; }
+    .booking-screen .title { font-size: 18px; font-weight: 800; }
+    .booking-screen .price { font-size: 16px; font-weight: 700; color: var(--am-primary); margin: 4px 0 18px; }
+    .booking-card { background: #fff; border: 1px solid var(--am-border); border-radius: 14px; padding: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.04); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+    .booking-card .ic { width: 32px; height: 32px; background: var(--am-primary-light); color: var(--am-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .booking-card .t { font-size: 13px; font-weight: 700; }
+    .booking-card .d { font-size: 11px; color: var(--am-text-soft); }
+    .booking-dates { display: flex; gap: 6px; margin-bottom: 14px; }
+    .booking-date { flex: 1; text-align: center; background: #f1f5f9; border-radius: 10px; padding: 8px 4px; font-size: 11px; font-weight: 600; }
+    .booking-date.active { background: var(--am-primary); color: #fff; }
+    .booking-btn { background: var(--am-primary); color: #fff; border-radius: 14px; padding: 12px; text-align: center; font-weight: 700; font-size: 14px; }
+
+    /* Pro phone */
+    .pro-screen { width: 100%; height: 100%; padding: 50px 18px 70px; background: linear-gradient(135deg, #4175FC 0%, #6B46C1 100%); color: #fff; text-align: center; }
+    .pro-screen .pro-badge { background: var(--am-gold); color: #1a1a1a; display: inline-block; padding: 4px 12px; border-radius: 14px; font-size: 11px; font-weight: 800; margin-bottom: 12px; }
+    .pro-screen .title { font-size: 24px; font-weight: 800; line-height: 1.1; }
+    .pro-screen .price { font-size: 36px; font-weight: 800; margin: 16px 0 4px; }
+    .pro-screen .price span { font-size: 14px; opacity: .8; font-weight: 500; }
+    .pro-perks { text-align: left; margin-top: 24px; }
+    .pro-perk { display: flex; gap: 10px; background: rgba(255,255,255,.15); padding: 10px; border-radius: 12px; margin-bottom: 8px; font-size: 12px; }
+    .pro-perk .c { width: 22px; height: 22px; background: var(--am-gold); color: #1a1a1a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; font-size: 13px; }
+
+    /* Final CTA */
+    .am-final {
+        background: linear-gradient(135deg, var(--am-primary) 0%, #6B46C1 100%);
+        padding: 80px 24px; text-align: center; color: #fff;
+    }
+    .am-final h2 { font-size: 44px; font-weight: 800; margin-bottom: 16px; }
+    .am-final p { font-size: 18px; opacity: .9; margin-bottom: 32px; }
+    .am-final .am-cta { justify-content: center; }
+    .am-final .note { font-size: 13px; opacity: .75; margin-top: 18px; }
+
+    @media (max-width: 900px) {
+        .am-hero, .am-feature, .am-feature.reverse { grid-template-columns: 1fr; gap: 40px; }
+        .am-feature.reverse .feature-text { order: 1; }
+        .am-feature.reverse .feature-phone { order: 2; }
+        .am-hero-text h1 { font-size: 40px; }
+        .am-features-head h2, .am-final h2 { font-size: 32px; }
+        .feature-text h3 { font-size: 28px; }
+    }
+    </style>
+</head>
+<body>
+    <!-- Header (from your site) -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logoo.png" alt="Engine Bay Logo">
+                </a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="app.html" class="active">App</a></li>
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li><a href="ContactPage.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="overlay"></div>
+        </div>
+    </header>
+
+    <!-- ==================== APP PAGE CONTENT ==================== -->
+    <div class="am-page">
+
+    <!-- Hero -->
+    <section class="am-hero">
+        <div class="am-hero-text">
+            <h1>Your car's mechanic. <span class="accent">In your pocket.</span></h1>
+            <p>AutoMate brings 8 essential car services to your driveway. Scan dashboard warnings, book a technician in three taps, and pay securely — all from one app.</p>
+            <div class="am-cta">
+                <a href="AutoMate.apk" download class="btn-store">
+                    <i class="fas fa-download" style="font-size: 22px;"></i>
+                    <span>
+                        <span class="small">Direct download</span>
+                        <span class="big">Download APK</span>
+                    </span>
+                </a>
+            </div>
+            <div class="am-stats">
+                <div>
+                    <div class="num">8</div>
+                    <div class="lbl">Services</div>
+                </div>
+                <div>
+                    <div class="num">3</div>
+                    <div class="lbl">Taps to Book</div>
+                </div>
+                <div>
+                    <div class="num">15%</div>
+                    <div class="lbl">Off with Pro</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- iPhone: HOME -->
+        <div class="phone">
+            <div class="phone-screen">
+                <div class="app-home">
+                    <div class="app-header-blue">
+                        <div class="small">Current Location</div>
+                        <div class="title">Select location</div>
+                        <div class="app-search"><i class="fas fa-search"></i> &nbsp;Search...</div>
+                    </div>
+                    <div class="app-pills">
+                        <div class="app-pill"><i class="fas fa-map-marker-alt icon"></i>My location</div>
+                        <div class="app-pill"><i class="fas fa-car icon"></i>My vehicles</div>
+                    </div>
+                    <div class="app-section">
+                        <div class="label">Services</div>
+                        <div class="app-grid">
+                            <div class="app-tile"><span class="ti"><i class="fas fa-oil-can"></i></span>Service</div>
+                            <div class="app-tile"><span class="ti"><i class="fas fa-truck-pickup"></i></span>Towing</div>
+                            <div class="app-tile"><span class="ti"><i class="fas fa-cog"></i></span>Brakes</div>
+                            <div class="app-tile"><span class="ti"><i class="fas fa-shower"></i></span>Wash</div>
+                            <div class="app-tile"><span class="ti"><i class="fas fa-gas-pump"></i></span>Fuel</div>
+                            <div class="app-tile"><span class="ti"><i class="fas fa-life-ring"></i></span>Tire</div>
+                            <div class="app-tile"><span class="ti"><i class="fas fa-car-battery"></i></span>Battery</div>
+                            <div class="app-tile"><span class="ti"><i class="fas fa-file-contract"></i></span>Contract</div>
+                        </div>
+                    </div>
+                    <div class="app-tabs">
+                        <div class="app-tab active"><i class="fas fa-home"></i></div>
+                        <div class="app-tab"><i class="fas fa-bell"></i></div>
+                        <div class="app-tab"><i class="fas fa-calendar"></i></div>
+                        <div class="app-tab"><i class="fas fa-user"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="am-features">
+        <div class="am-features-head">
+            <div class="eyebrow">What's Inside</div>
+            <h2>Built for everyday drivers</h2>
+        </div>
+
+        <!-- Feature 1: Scanner -->
+        <div class="am-feature">
+            <div class="feature-text">
+                <div class="num">Feature 01 · AI Scanner</div>
+                <h3>Snap a photo, <span class="accent">decode the warning.</span></h3>
+                <p>Mysterious light on your dashboard? Point your camera. Our AI explains what it means, how urgent it is, and what to do next — in plain English, in seconds.</p>
+                <ul class="feature-list">
+                    <li>
+                        <div class="check"><i class="fas fa-check"></i></div>
+                        <div>
+                            <div class="t">Powered by Gemini 2.5</div>
+                            <div class="d">State-of-the-art vision model trained on thousands of dashboard icons</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="check"><i class="fas fa-check"></i></div>
+                        <div>
+                            <div class="t">Severity ranked</div>
+                            <div class="d">Know if it's "drive home carefully" or "pull over now"</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="check"><i class="fas fa-check"></i></div>
+                        <div>
+                            <div class="t">One-tap booking</div>
+                            <div class="d">Book the recommended service instantly with Pro discount</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="feature-phone">
+                <div class="phone">
+                    <div class="phone-screen">
+                        <div class="scanner-screen">
+                            <div class="top">AI Scanner</div>
+                            <div class="title">Point at warning light</div>
+                            <div class="scanner-frame"><i class="fas fa-camera"></i></div>
+                            <div class="scanner-result">
+                                <div class="h"><i class="fas fa-exclamation-triangle"></i> Engine Oil Warning</div>
+                                <div class="m">Severity: HIGH · Action: Stop driving and check oil level</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature 2: Booking -->
+        <div class="am-feature reverse">
+            <div class="feature-text">
+                <div class="num">Feature 02 · Smart Booking</div>
+                <h3>Eight services. <span class="accent">Three taps. Done.</span></h3>
+                <p>From oil changes to emergency towing, brake repairs to car wash. Pick the service, choose your vehicle, set the date — we'll bring the workshop to your driveway.</p>
+                <ul class="feature-list">
+                    <li>
+                        <div class="check"><i class="fas fa-check"></i></div>
+                        <div>
+                            <div class="t">Real-time confirmation</div>
+                            <div class="d">Your booking syncs instantly — track status from PENDING to COMPLETED</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="check"><i class="fas fa-check"></i></div>
+                        <div>
+                            <div class="t">Multiple vehicles</div>
+                            <div class="d">Manage your whole garage — cars, bikes, boats — from one profile</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="check"><i class="fas fa-check"></i></div>
+                        <div>
+                            <div class="t">AED transparent pricing</div>
+                            <div class="d">No hidden fees, no surprises — see the price before you confirm</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="feature-phone">
+                <div class="phone">
+                    <div class="phone-screen">
+                        <div class="booking-screen">
+                            <div class="title">Brake Service</div>
+                            <div class="price">From AED 200</div>
+                            <div class="booking-card">
+                                <div class="ic"><i class="fas fa-car"></i></div>
+                                <div>
+                                    <div class="t">520i 2020</div>
+                                    <div class="d">DD-79168</div>
+                                </div>
+                            </div>
+                            <div class="booking-card">
+                                <div class="ic"><i class="fas fa-home"></i></div>
+                                <div>
+                                    <div class="t">Current</div>
+                                    <div class="d">Dubai, U.A.E</div>
+                                </div>
+                            </div>
+                            <div class="booking-dates">
+                                <div class="booking-date">Today</div>
+                                <div class="booking-date active">Tomorrow</div>
+                                <div class="booking-date">This week</div>
+                            </div>
+                            <div class="booking-btn">Book now <i class="fas fa-arrow-right"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature 3: Pro -->
+        <div class="am-feature" id="pro">
+            <div class="feature-text">
+                <div style="display:inline-block; background: var(--am-gold-bg); color: #92400e; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 8px;"><i class="fas fa-star"></i> AED 39 / MONTH</div>
+                <div class="num">Feature 03 · AutoMate Pro</div>
+                <h3>Drive smarter. <span class="accent">Save more.</span></h3>
+                <p>Unlock 15% off every booking, unlimited AI scans, downloadable health reports, priority support and more — for less than the cost of a single oil change.</p>
+                <ul class="feature-list">
+                    <li>
+                        <div class="check"><i class="fas fa-check"></i></div>
+                        <div>
+                            <div class="t">15% off every service</div>
+                            <div class="d">Pays for itself after just two bookings</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="check"><i class="fas fa-check"></i></div>
+                        <div>
+                            <div class="t">PDF Health Reports</div>
+                            <div class="d">Professional service records you can share with insurers or buyers</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="check"><i class="fas fa-check"></i></div>
+                        <div>
+                            <div class="t">Priority support</div>
+                            <div class="d">Skip the queue with 24/7 dedicated chat (coming soon)</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="feature-phone">
+                <div class="phone">
+                    <div class="phone-screen">
+                        <div class="pro-screen">
+                            <div class="pro-badge"><i class="fas fa-star"></i> AUTOMATE PRO</div>
+                            <div class="title">Drive smarter.<br>Save more.</div>
+                            <div class="price">AED 39<span>/mo</span></div>
+                            <div class="pro-perks">
+                                <div class="pro-perk"><div class="c"><i class="fas fa-check"></i></div><div>15% off every booking</div></div>
+                                <div class="pro-perk"><div class="c"><i class="fas fa-check"></i></div><div>Unlimited AI scans</div></div>
+                                <div class="pro-perk"><div class="c"><i class="fas fa-check"></i></div><div>PDF health reports</div></div>
+                                <div class="pro-perk"><div class="c"><i class="fas fa-check"></i></div><div>Priority support</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="am-final" id="download">
+        <h2>Ready to drive smarter?</h2>
+        <p>Download AutoMate today and get your first scan free.</p>
+        <div class="am-cta">
+            <a href="AutoMate.apk" download class="btn-store">
+                <i class="fas fa-download" style="font-size: 22px;"></i>
+                <span>
+                    <span class="small">Direct download</span>
+                    <span class="big">Download APK</span>
+                </span>
+            </a>
+        </div>
+        <p class="note">Android only · Tap "Install unknown apps" if prompted</p>
+    </section>
+
+    </div>
+    <!-- ==================== END APP PAGE CONTENT ==================== -->
+
+    <!-- Footer (from your site) -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/Logofotter.png" alt="Engine Bay Logo">
+                    <div class="contact-details">
+                        <p>042567467</p>
+                        <p>Enginebay7@gmail.com</p>
+                    </div>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="quick-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="service.html">Services</a></li>
+                        <li><a href="ContactPage.html">Contact Us</a></li>
+                        <li><a href="app.html">App</a></li>
+                    </ul>
+                </div>
+
+                <div class="working-hours">
+                    <h4>Working Hours</h4>
+                    <div class="hours-list">
+                        <div class="hour-item">
+                            <span>Monday - Thursday</span>
+                            <span>9am - 6pm</span>
+                        </div>
+                        <div class="hour-item">
+                            <span>Friday</span>
+                            <span>off</span>
+                        </div>
+                        <div class="hour-item">
+                            <span>Saturday & Sunday</span>
+                            <span>10am - 6pm</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 Engine Bay garage. All rights reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
